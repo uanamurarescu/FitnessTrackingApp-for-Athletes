@@ -1,0 +1,45 @@
+.kicker {
+  margin: 0 0 1rem 0.4rem;
+  font-style: italic;
+  font-size: 1.35rem;
+}
+
+.detail { max-width: 46rem; }
+
+.title {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 3rem;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  color: var(--card-title);
+  text-shadow: var(--card-title-shadow);
+}
+.done { text-decoration: line-through; opacity: 0.6; }
+
+.fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.9rem 2rem;
+  margin: 0;
+  font-size: 1.35rem;
+}
+.fields dt {
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+.fields dd {
+  margin: 0;
+  font-style: italic;
+}
+
+.meal {
+  padding: 0.2rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--grad-accent);
+  color: var(--cream);
+  font-style: normal;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}

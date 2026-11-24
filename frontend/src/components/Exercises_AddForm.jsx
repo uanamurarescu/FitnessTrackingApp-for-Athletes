@@ -1,11 +1,6 @@
 import { useState } from "react";
-import "./Exercises_Log.css";
-
-export const SPLIT_OPTIONS = [
-  { value: "PushWorkout", label: "Push" },
-  { value: "PullWorkout", label: "Pull" },
-  { value: "LegsWorkout", label: "Legs" },
-];
+import { SPLIT_OPTIONS } from "../constants.js";
+import styles from "./Exercises_AddForm.module.css";
 
 export default function WorkoutAddForm({ onAdd }) {
   const [exercise, setExercise] = useState("");
@@ -41,10 +36,10 @@ export default function WorkoutAddForm({ onAdd }) {
   }
 
   return (
-    <form className="workout-form" onSubmit={handleSubmit} noValidate aria-label="Add exercise">
-      <div className="workout-row">
+    <form className={styles.form} onSubmit={handleSubmit} noValidate aria-label="Add exercise">
+      <div className={styles.row}>
         <input
-          className="workout-input workout-input--name"
+          className={`input ${styles.nameInput}`}
           type="text"
           value={exercise}
           onChange={(e) => setExercise(e.target.value)}
@@ -53,7 +48,7 @@ export default function WorkoutAddForm({ onAdd }) {
           maxLength={60}
         />
         <input
-          className="workout-input"
+          className="input"
           type="text"
           value={volume}
           onChange={(e) => setVolume(e.target.value)}
@@ -61,9 +56,9 @@ export default function WorkoutAddForm({ onAdd }) {
           aria-label="Volume (sets x reps)"
           maxLength={10}
         />
-        <div className="select-wrap workout-select">
+        <div className="select-wrap select-wrap--light">
           <select
-            className="workout-input"
+            className="input"
             value={split}
             onChange={(e) => setSplit(e.target.value)}
             aria-label="Split"
@@ -83,13 +78,13 @@ export default function WorkoutAddForm({ onAdd }) {
           </span>
         </div>
 
-        <button type="submit" className="workout-add">
+        <button type="submit" className={`btn ${styles.add}`}>
           ADD
         </button>
       </div>
 
       {error && (
-        <p className="workout-error" role="alert">
+        <p className={styles.error} role="alert">
           {error}
         </p>
       )}

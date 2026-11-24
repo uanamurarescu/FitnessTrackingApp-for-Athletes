@@ -1,4 +1,4 @@
-import "./Food_Tracker.css";
+import styles from "./Food_WaterIntake.module.css";
 
 
 const WATER_AMOUNTS = [-250, 250, 500, 750];
@@ -11,19 +11,19 @@ export default function FoodWaterIntake({ waterMl, goalMl, onChange }) {
   const progress = Math.min(waterMl / goalMl, 1);
 
   return (
-    <section className="water-box" aria-labelledby="waterTitle">
-      <div className="water-head">
-        <h3 className="water-title" id="waterTitle">
+    <section className={styles.box} aria-labelledby="waterTitle">
+      <div className={styles.head}>
+        <h3 className={styles.title} id="waterTitle">
           <span className="material-symbols-rounded" aria-hidden="true">water_drop</span>
           Water intake.
         </h3>
-        <p className="water-amount">
+        <p className={styles.amount}>
           <b>{toLiters(waterMl)}</b> / {toLiters(goalMl)} L
         </p>
       </div>
 
       <div
-        className="water-bar"
+        className={styles.bar}
         role="progressbar"
         aria-label="Water intake"
         aria-valuemin={0}
@@ -31,15 +31,15 @@ export default function FoodWaterIntake({ waterMl, goalMl, onChange }) {
         aria-valuenow={waterMl}
         aria-valuetext={`${toLiters(waterMl)} of ${toLiters(goalMl)} liters`}
       >
-        <span className="water-fill" style={{ width: `${progress * 100}%` }} />
+        <span className={styles.fill} style={{ width: `${progress * 100}%` }} />
       </div>
 
-      <div className="water-buttons">
+      <div className={styles.buttons}>
         {WATER_AMOUNTS.map((ml) => (
           <button
             key={ml}
             type="button"
-            className={ml < 0 ? "water-btn water-btn--minus" : "water-btn"}
+            className={ml < 0 ? `${styles.btn} ${styles.minus}` : styles.btn}
             onClick={() => onChange(ml)}
             disabled={ml < 0 && waterMl === 0}
             aria-label={ml < 0 ? `Remove ${-ml} ml of water` : `Add ${ml} ml of water`}

@@ -1,0 +1,50 @@
+.mealColumns {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.mealCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.mealHead {
+  padding: 0.7rem 1rem;
+  border-radius: 1.2rem;
+  background: var(--meal);
+  box-shadow: var(--shadow-pill);
+}
+.mealTitle {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: -0.04em;
+}
+.mealTotal {
+  margin: 0.1rem 0 0;
+  font-style: italic;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.mealItems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+@media (max-width: 1100px) {
+  .mealColumns { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .mealColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,41 @@
+.group {
+  margin: 0 0 0.4rem 0.4rem;
+  font-style: italic;
+  font-size: 1.35rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+  font-size: 4rem;
+}
+.title :global(.material-symbols-rounded) {
+  font-size: 4rem;
+  color: var(--menu-line);
+  text-shadow: none;
+}
+
+.card {
+  min-height: 16rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.soon {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 2.4rem;
+  letter-spacing: -0.05em;
+  color: var(--card-title);
+  text-shadow: var(--card-title-shadow);
+}
+
+.note {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.35rem;
+}

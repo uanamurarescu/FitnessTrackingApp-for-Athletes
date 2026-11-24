@@ -1,16 +1,16 @@
-import "./Food_Tracker.css";
+import styles from "./Food_TrackCard.module.css";
 
 export default function FoodTrackCard({ food, onDelete }) {
   return (
-    <li className="food-card">
-      <div className="food-main">
-        <h4 className="food-name">{food.name}</h4>
-        <p className="food-details">{food.quantity} g</p>
+    <li className={styles.card}>
+      <div className={styles.main}>
+        <h4 className={styles.name}>{food.name}</h4>
+        <p className={styles.details}>{food.quantity} g</p>
       </div>
       {onDelete && (
         <button
           type="button"
-          className="food-delete"
+          className="delete-btn"
           onClick={() => onDelete(food.id)}
           aria-label={`Delete ${food.name}`}
         >

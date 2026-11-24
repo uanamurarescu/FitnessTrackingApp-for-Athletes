@@ -1,0 +1,31 @@
+.form { margin-bottom: 1.8rem; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+/* campul gresit este marcat */
+.form input[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px var(--danger);
+}
+
+.error {
+  margin: 0.6rem 0 0 0.4rem;
+  color: #fff;
+  font-style: italic;
+  font-size: 1.1rem;
+  text-shadow: 0 0.1rem 0.3rem rgba(40, 10, 80, 0.6);
+}
+
+@media (max-width: 1100px) {
+  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nameInput,
+  .add { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+}

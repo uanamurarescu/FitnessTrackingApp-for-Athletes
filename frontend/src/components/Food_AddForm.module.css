@@ -1,0 +1,75 @@
+.tracker {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.1rem;
+}
+
+.trackerSide {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0 0 0.4rem;
+}
+
+.addBtn {
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 1.4rem;
+  background: var(--grad-accent);
+  color: var(--cream);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.6rem;
+  box-shadow: 0 0.4rem 0.75rem rgba(80, 60, 160, 0.3);
+  transition: transform 0.2s;
+}
+.addBtn:hover { transform: scale(1.06); }
+.addBtn:active { transform: scale(0.97); }
+
+.trackerTitle {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.trackerFields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+
+.field {
+  width: 100%;
+  padding: 1.2rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--grad-field);
+  color: var(--cream);
+  font: 400 1.1rem var(--font-body);
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+.field::placeholder { color: var(--cream-soft); }
+.field:focus { box-shadow: 0 0 0 3px rgba(255, 251, 216, 0.75); }
+.field[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.field::-webkit-outer-spin-button,
+.field::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.trackerError {
+  margin: 0;
+  padding: 0 0.4rem;
+  color: var(--danger);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  .tracker { grid-template-columns: 1fr; }
+  .trackerSide { flex-direction: row; align-items: center; padding: 0.3rem; }
+  .trackerTitle br { display: none; }
+  .addBtn { order: 2; flex-shrink: 0; }
+}

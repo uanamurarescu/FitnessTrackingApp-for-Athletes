@@ -74,6 +74,10 @@ fetches it on load and shows a loading state and an error state.
 Supplements can be added from the page. The form is controlled and validated,
 and every change (add, toggle, delete) goes to the API before it shows up
 in the list.
+## Stage 8: routing and detail page
+Pages behind React Router: the dashboard with the lists, a detail page at
+`/supplements/:id` (opened by clicking a supplement's name in Daily supplements),
+an about page and a 404 page. Component styles moved to CSS Modules.
 
 
 ## Status
@@ -84,7 +88,8 @@ in the list.
 - [x] Stage 5: local state and events
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
-- [ ] Stage 8: routing and detail page
+- [x] Stage 8: routing and detail page
+- [ ] Stage 9: own backend with Express
 
 
 

@@ -17,6 +17,11 @@ export function fetchSupplements() {
   return request("/supplements");
 }
 
+// GET pentru un singur supliment (pagina de detaliu)
+export function fetchSupplement(id) {
+  return request(`/supplements/${id}`);
+}
+
 //POST
 export function createSupplement(supplement) {
   return request("/supplements", {

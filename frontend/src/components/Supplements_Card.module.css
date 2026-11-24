@@ -1,0 +1,46 @@
+.cell {
+  flex: 1 1 18rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  border-right: 1px solid var(--cream);
+  border-bottom: 1px solid var(--cream);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.check input { width: 1.2rem; height: 1.2rem; cursor: pointer; }
+
+.text { display: flex; flex-direction: column; }
+
+.name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.name:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.dose { font-style: italic; font-size: 1rem; }
+
+.taken .text {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+
+.meal {
+  margin-left: auto;
+  padding: 0.2rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--grad-accent);
+  color: var(--cream);
+  font-size: 1rem;
+  white-space: nowrap;
+}

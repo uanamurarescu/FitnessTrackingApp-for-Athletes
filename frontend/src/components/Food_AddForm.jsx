@@ -1,14 +1,6 @@
 import { useState } from "react";
-import "./Food_Tracker.css";
-
-export const MEAL_OPTIONS = [
-  { value: "breakfast", label: "Breakfast" },
-  { value: "lunch", label: "Lunch" },
-  { value: "dinner", label: "Dinner" },
-  { value: "snack 1", label: "Snack 1" },
-  { value: "snack 2", label: "Snack 2" },
-  { value: "snack 3", label: "Snack 3" },
-];
+import { MEAL_OPTIONS } from "../constants.js";
+import styles from "./Food_AddForm.module.css";
 
 export default function FoodAddForm({ onAdd }) {
   const [name, setName] = useState("");
@@ -45,23 +37,23 @@ export default function FoodAddForm({ onAdd }) {
 
   return (
     <form
-      className="panel tracker"
+      className={`panel ${styles.tracker}`}
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="trackerTitle"
     >
-      <div className="tracker-side">
-        <button type="submit" className="add-btn">
+      <div className={styles.trackerSide}>
+        <button type="submit" className={styles.addBtn}>
           ADD
         </button>
-        <h2 className="tracker-title" id="trackerTitle">
+        <h2 className={styles.trackerTitle} id="trackerTitle">
           Food <br />Tracker <br />Shortcut.
         </h2>
       </div>
  
-      <div className="tracker-fields">
+      <div className={styles.trackerFields}>
         <input
-          className="field"
+          className={styles.field}
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -70,7 +62,7 @@ export default function FoodAddForm({ onAdd }) {
           maxLength={60}
         />
         <input
-          className="field"
+          className={styles.field}
           type="number"
           value={quantity}
           onChange={(e) => setQuantity(e.target.value)}
@@ -81,7 +73,7 @@ export default function FoodAddForm({ onAdd }) {
         />
         <div className="select-wrap">
           <select
-            className="field"
+            className={styles.field}
             value={mealLog}
             onChange={(e) => setMealLog(e.target.value)}
             aria-label="Meal"
@@ -102,7 +94,7 @@ export default function FoodAddForm({ onAdd }) {
         </div>
  
         {error && (
-          <p className="tracker-error" role="alert">
+          <p className={styles.trackerError} role="alert">
             {error}
           </p>
         )}

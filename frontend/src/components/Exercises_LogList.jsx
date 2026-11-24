@@ -1,7 +1,8 @@
 import WorkoutLogCard from "./Exercises_LogCard.jsx";
-import WorkoutAddForm, { SPLIT_OPTIONS } from "./Exercises_AddForm.jsx";
+import WorkoutAddForm from "./Exercises_AddForm.jsx";
 import ExercisesSteps from "./Exercises_Steps.jsx";
-import "./Exercises_Log.css";
+import { SPLIT_OPTIONS } from "../constants.js";
+import styles from "./Exercises_LogList.module.css";
 
 export default function WorkoutLogList({ workouts, onAdd, onToggle, onDelete, steps, stepsGoal, onStepsChange }) {
   const left = workouts.filter((w) => !w.done).length;

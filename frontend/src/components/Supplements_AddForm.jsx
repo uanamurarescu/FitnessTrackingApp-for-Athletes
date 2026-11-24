@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { MEAL_OPTIONS } from "./Food_AddForm.jsx";
-import "./Food_Tracker.css";
-import "./Exercises_Log.css"; //stil css ca in formularul de workout pentru o logica de stil
+import { MEAL_OPTIONS } from "../constants.js";
+// acelasi aspect ca formularul de exercitii: clasele comune .input, .btn, .select-wrap
+import styles from "./Supplements_AddForm.module.css";
 
 const NAME_MAX = 60;
 const DOSE_MAX = 20;
@@ -49,15 +49,15 @@ export default function SupplementsAddForm({ onAdd }) {
 
   return (
     <form
-      className="workout-form supp-form"
+      className={styles.form}
       onSubmit={handleSubmit}
       noValidate
       aria-label="Add supplement"
       data-testid="form"
     >
-      <div className="workout-row">
+      <div className={styles.row}>
         <input
-          className="workout-input workout-input--name"
+          className={`input ${styles.nameInput}`}
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -68,7 +68,7 @@ export default function SupplementsAddForm({ onAdd }) {
           data-testid="form-title"
         />
         <input
-          className="workout-input"
+          className="input"
           type="text"
           value={dose}
           onChange={(e) => setDose(e.target.value)}
@@ -78,9 +78,9 @@ export default function SupplementsAddForm({ onAdd }) {
           aria-invalid={Boolean(formError)}
           data-testid="form-dose"
         />
-        <div className="select-wrap workout-select">
+        <div className="select-wrap select-wrap--light">
           <select
-            className="workout-input"
+            className="input"
             value={mealLog}
             onChange={(e) => setMealLog(e.target.value)}
             aria-label="Meal"
@@ -101,13 +101,13 @@ export default function SupplementsAddForm({ onAdd }) {
           </span>
         </div>
 
-        <button type="submit" className="workout-add" disabled={sending} data-testid="form-submit">
+        <button type="submit" className={`btn ${styles.add}`} disabled={sending} data-testid="form-submit">
           {sending ? "SAVING..." : "ADD"}
         </button>
       </div>
 
       {formError && (
-        <p className="workout-error" role="alert" data-testid="form-error">
+        <p className={styles.error} role="alert" data-testid="form-error">
           {formError}
         </p>
       )}

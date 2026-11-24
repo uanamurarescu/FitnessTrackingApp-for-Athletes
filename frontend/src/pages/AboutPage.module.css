@@ -1,0 +1,26 @@
+.title {
+  margin-bottom: 1.6rem;
+  font-size: 4rem;
+}
+
+.heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 2.4rem;
+  letter-spacing: -0.05em;
+  color: var(--card-title);
+  text-shadow: var(--card-title-shadow);
+}
+
+.text {
+  margin: 0 0 0.9rem;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.stack {
+  margin: 1.4rem 0 0;
+  font-style: italic;
+  font-size: 1.2rem;
+}
