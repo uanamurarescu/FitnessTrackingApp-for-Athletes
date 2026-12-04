@@ -2,5 +2,6 @@
   "resource": "supplements",
   "title": "name",
   "done": "taken",
-  "sample": { "dose": "5 g", "mealLog": "lunch" }
+  "sample": { "dose": "5 g", "mealLog": "lunch", "category_id": 1 },
+  "categories": "categories"
 }

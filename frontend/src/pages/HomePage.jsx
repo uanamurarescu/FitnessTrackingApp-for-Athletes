@@ -6,7 +6,13 @@ import WorkoutLogList from "../components/Exercises_LogList.jsx";
 import SupplementsList from "../components/Supplements_List.jsx";
 import SupplementsAddForm from "../components/Supplements_AddForm.jsx";
 import { DAILY_GOALS, sumMacros, kcalFrom, unknownFoods } from "../components/nutrition.js";
-import { createSupplement, deleteSupplement, fetchSupplements, updateSupplement } from "../api.js";
+import {
+  createSupplement,
+  deleteSupplement,
+  fetchCategories,
+  fetchSupplements,
+  updateSupplement,
+} from "../api.js";
 import { STEPS_GOAL, WATER_GOAL_ML } from "../constants.js";
 
 
@@ -96,6 +102,7 @@ export default function HomePage() {
   const [selectedDate, setSelectedDate] = useState(() => new Date());
 
   const [supplements, setSupplements] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -103,8 +110,14 @@ export default function HomePage() {
     let ignore = false;
     async function load() {
       try {
-        const data = await fetchSupplements();
-        if (!ignore) setSupplements(data);
+        const [dataSupplements, dataCategories] = await Promise.all([
+          fetchSupplements(),
+          fetchCategories(),
+        ]);
+        if (!ignore) {
+          setSupplements(dataSupplements);
+          setCategories(dataCategories);
+        }
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
@@ -117,7 +130,7 @@ export default function HomePage() {
 
   async function addSupplement(supplement) {
     const created = await createSupplement(supplement);
-    setSupplements((prev) => [...prev, created]);
+    setSupplements((prev) => [created, ...prev]); // cele mai noi primele, ca la server
   }
 
   async function toggleSupplement(id) {
@@ -260,7 +273,7 @@ export default function HomePage() {
         onToggle={toggleSupplement}
         onDelete={removeSupplement}
       >
-        <SupplementsAddForm onAdd={addSupplement} />
+        <SupplementsAddForm categories={categories} onSubmit={addSupplement} />
       </SupplementsList>
 
       <FoodTrackList

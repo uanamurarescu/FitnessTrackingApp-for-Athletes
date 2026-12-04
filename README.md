@@ -83,7 +83,19 @@ json-server is gone. The API is an Express server in `backend/`, with REST route
 ## How to run
     cd backend && npm install && npm run dev          # terminal 1, port 3001
     cd frontend && npm install && npm run dev         # terminal 2, port 5173
-
+## Stage 10: MariaDB and full CRUD
+MariaDB runs in Docker. The supplements, their categories and the users live in
+tables with foreign keys, every query is parameterized, and a LEFT JOIN brings the
+category name with each supplement. Supplements can now be edited and deleted from
+the detail page. The tables from the earlier database design (food, exercises,
+workouts, recovery etc.) are in the same schema; the food and exercise data is
+imported from `scripts/data` into `database/seed-*.sql` by `scripts/export_seed_sql.py`.
+    cp .env.example .env              # then set your own passwords
+    docker compose up -d
+## How to run
+    cp .env.example .env && docker compose up -d                                  # database, port 3306
+    cd backend && cp .env.example .env && npm install && npm run dev              # terminal 1, port 3001
+    cd frontend && npm install && npm run dev                                     # terminal 2, port 5173
 
 
 ## Status
@@ -96,7 +108,8 @@ json-server is gone. The API is an Express server in `backend/`, with REST route
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
 
 
 

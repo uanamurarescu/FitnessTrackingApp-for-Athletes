@@ -27,7 +27,7 @@ export default function SupplementsList({ supplements, loading, error, onToggle,
 
       {error && (
         <p className="error" data-testid="error">
-          Something went wrong: {error}. Is <code>npm run api</code> running?
+          Something went wrong: {error}. Are the backend (<code>npm run dev</code> in backend/) and the database (<code>docker compose up -d</code>) running?
         </p>
       )}
 

@@ -37,3 +37,7 @@ export function updateSupplement(id, changes) {
 export function deleteSupplement(id) {
   return request(`/supplements/${id}`, { method: "DELETE" });
 }
+
+export function fetchCategories() {
+  return request("/categories");
+}

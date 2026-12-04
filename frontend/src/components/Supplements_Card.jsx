@@ -27,7 +27,10 @@ export default function SupplementsCard({ supplement, onToggle, onDelete }) {
           <span className={styles.dose}>{s.dose}</span>
         </div>
       </div>
-      <span className={styles.meal}>{MEAL_LABELS[s.mealLog] ?? s.mealLog}</span>
+      <div className={styles.tags}>
+        {s.category_name && <span className={styles.category}>{s.category_name}</span>}
+        <span className={styles.meal}>{MEAL_LABELS[s.mealLog] ?? s.mealLog}</span>
+      </div>
       <button
         type="button"
         className="delete-btn"

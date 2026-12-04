@@ -43,3 +43,29 @@
   font-size: 1.1rem;
   white-space: nowrap;
 }
+
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.actions .danger:hover {
+  background: var(--danger);
+  color: var(--cream);
+}
+
+.cancel {
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--purple-soft);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--purple);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.cancel:hover { background: var(--delete-bg); }

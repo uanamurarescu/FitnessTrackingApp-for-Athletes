@@ -35,8 +35,24 @@
 }
 
 
-.meal {
+.tags {
   margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.category {
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--purple-soft);
+  border-radius: var(--radius-pill);
+  color: var(--purple);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.meal {
   padding: 0.2rem 0.8rem;
   border-radius: var(--radius-pill);
   background: var(--grad-accent);

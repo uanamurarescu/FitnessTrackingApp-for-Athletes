@@ -7,8 +7,11 @@ const DOSE_PATTERN = /^\d+([.,]\d+)?\s?(g|mg|mcg|iu|ml)$/i;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 
-function optionalText(body, field, erori, date) {
-  if (body[field] === undefined) return;
+function optionalText(body, field, erori, date, partial) {
+  if (body[field] === undefined) {
+    if (!partial) date[field] = "";
+    return;
+  }
   if (typeof body[field] !== "string") {
     erori.push(`${field} must be text`);
   } else if (body[field].trim().length > TEXT_MAX) {
@@ -17,7 +20,6 @@ function optionalText(body, field, erori, date) {
     date[field] = body[field].trim();
   }
 }
-
 
 export function validateSupplement(body, { partial = false } = {}) {
   const erori = [];
@@ -64,14 +66,28 @@ export function validateSupplement(body, { partial = false } = {}) {
     date.taken = false;
   }
 
-  optionalText(body, "role", erori, date);
-  optionalText(body, "brand", erori, date);
+  optionalText(body, "role", erori, date, partial);
+  optionalText(body, "brand", erori, date, partial);
 
-  if (body.startDate !== undefined) {
-    if (body.startDate !== "" && (typeof body.startDate !== "string" || !DATE_PATTERN.test(body.startDate))) {
+
+  if (!partial || body.startDate !== undefined) {
+    const d = body.startDate ?? null;
+    if (d === null || d === "") {
+      date.startDate = null;
+    } else if (typeof d !== "string" || !DATE_PATTERN.test(d)) {
       erori.push("startDate must have the format YYYY-MM-DD");
     } else {
-      date.startDate = body.startDate;
+      date.startDate = d;
+    }
+  }
+
+  // null sau lipsă înseamnă fără categorie
+  if (!partial || body.category_id !== undefined) {
+    const c = body.category_id ?? null;
+    if (c !== null && (!Number.isInteger(c) || c <= 0)) {
+      erori.push("category_id must be a valid id or null");
+    } else {
+      date.category_id = c;
     }
   }
 

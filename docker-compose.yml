@@ -1,15 +1,32 @@
+# Baza de date pentru dezvoltare.
+# Pornire:  docker compose up -d
+# Oprire:   docker compose down
+# Resetare: docker compose down -v (șterge datele și rulează din nou scripturile din database/)
 services:
-  mariadb:
-    image: mariadb:11
-    container_name: FitnessTracker_mariadb
+  db:
+    image: mariadb:11.4
+    container_name: fitness-db
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: oanabossusmekeru6969
-      MARIADB_DATABASE: Fitness_Tracker
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?seteaza DB_ROOT_PASSWORD in .env}
+      MARIADB_DATABASE: ${DB_NAME:-fitness_tracker}
+      MARIADB_USER: ${DB_USER:-fitness}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?seteaza DB_PASSWORD in .env}
     ports:
-      - "3305:3306"
+      - "${DB_PORT:-3306}:3306"
     volumes:
-      - mariadb_data:/var/lib/mysql
+      # datele rămân aici între reporniri
+      - db_data:/var/lib/mysql
+      # rulează o singură dată, în ordine, la prima pornire, cât timp volumul e gol
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed-food.sql:/docker-entrypoint-initdb.d/02-seed-food.sql:ro
+      - ./database/seed-exercises.sql:/docker-entrypoint-initdb.d/03-seed-exercises.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
 
 volumes:
-  mariadb_data:
+  db_data:
