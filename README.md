@@ -78,6 +78,12 @@ in the list.
 Pages behind React Router: the dashboard with the lists, a detail page at
 `/supplements/:id` (opened by clicking a supplement's name in Daily supplements),
 an about page and a 404 page. Component styles moved to CSS Modules.
+## Stage 9: own backend
+json-server is gone. The API is an Express server in `backend/`, with REST routes for `/supplements`, server side validation and CORS. Data is still kept in memory and resets on restart.
+## How to run
+    cd backend && npm install && npm run dev          # terminal 1, port 3001
+    cd frontend && npm install && npm run dev         # terminal 2, port 5173
+
 
 
 ## Status
@@ -89,7 +95,8 @@ an about page and a 404 page. Component styles moved to CSS Modules.
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
-- [ ] Stage 9: own backend with Express
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
 
 
 
